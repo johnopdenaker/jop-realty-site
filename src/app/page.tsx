@@ -77,7 +77,7 @@ export default function HomePage() {
                 id="hero-heading"
                 className="mt-4 max-w-3xl font-display text-[2.6rem] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-6xl"
               >
-                Commercial industrial space in Chester, PA
+                Commercial Industrial space in Chester, PA
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
                 {BUSINESS_NAME} owns and leases a 6,000 sq ft building at {ADDRESS_LINE}.
