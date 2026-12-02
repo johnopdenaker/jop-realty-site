@@ -7,7 +7,7 @@ import { PhotoGrid, PropertyPhoto } from "@/components/PropertyPhoto";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SpecGrid } from "@/components/SpecGrid";
-import { homepageGalleryIds, photo, photos } from "@/lib/photos";
+import { homepageGalleryIds, overheadAspectRatio, photo, photos } from "@/lib/photos";
 import { structuredData } from "@/lib/structured-data";
 import {
   ADDRESS_LINE,
@@ -104,7 +104,7 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-            <PropertyPhoto photo={photo("front-building")} layout="hero" priority showLabel />
+            <PropertyPhoto photo={photo("front-building")} layout="hero" priority />
           </div>
         </section>
 
@@ -161,9 +161,9 @@ export default function HomePage() {
                 commercial and industrial use.
               </p>
             </div>
-            <div className="grid gap-8">
-              <PropertyPhoto photo={photo("indoors")} layout="feature" showLabel />
-              <PropertyPhoto photo={photo("ceiling")} layout="feature" showLabel />
+            <div className="grid gap-6">
+              <PropertyPhoto photo={photo("indoors")} layout="feature" />
+              <PropertyPhoto photo={photo("ceiling")} layout="feature" />
             </div>
           </div>
         </section>
@@ -195,7 +195,7 @@ export default function HomePage() {
           <div
             className={`${containerClass} grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16`}
           >
-            <PropertyPhoto photo={photo("front-yard-spaces")} layout="feature" showLabel />
+            <PropertyPhoto photo={photo("front-yard-spaces")} layout="feature" />
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
                 Same address
@@ -246,8 +246,17 @@ export default function HomePage() {
                 View all property photos
               </Link>
             </div>
-            <div className="mt-10">
-              <PhotoGrid photos={photos(homepageGalleryIds)} />
+            <div className="mt-10 grid gap-6">
+              <PhotoGrid
+                photos={photos(homepageGalleryIds.slice(0, 4))}
+                columns={2}
+                aspectRatio="16 / 9"
+              />
+              <PhotoGrid
+                photos={photos(homepageGalleryIds.slice(4))}
+                columns={2}
+                aspectRatio={overheadAspectRatio}
+              />
             </div>
           </div>
         </section>

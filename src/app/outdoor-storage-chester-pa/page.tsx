@@ -7,7 +7,7 @@ import { PhotoGrid, PropertyPhoto } from "@/components/PropertyPhoto";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SpecGrid } from "@/components/SpecGrid";
-import { outdoorYardPhotoIds, photo, photos } from "@/lib/photos";
+import { outdoorYardPhotoIds, overheadAspectRatio, photo, photos } from "@/lib/photos";
 import { structuredData } from "@/lib/structured-data";
 import {
   ADDRESS_LINE,
@@ -86,7 +86,7 @@ export default function OutdoorStoragePage() {
                 </a>
               </div>
             </div>
-            <PropertyPhoto photo={photo("side-yard")} layout="hero" priority showLabel />
+            <PropertyPhoto photo={photo("side-yard")} layout="hero" priority />
           </div>
         </section>
 
@@ -159,8 +159,19 @@ export default function OutdoorStoragePage() {
                 View all property photos
               </Link>
             </div>
-            <div className="mt-10">
-              <PhotoGrid photos={photos(outdoorYardPhotoIds)} layout="feature" columns={2} />
+            <div className="mt-10 grid gap-6">
+              <PhotoGrid
+                photos={photos(outdoorYardPhotoIds.slice(0, 2))}
+                layout="feature"
+                columns={2}
+                aspectRatio="16 / 9"
+              />
+              <PhotoGrid
+                photos={photos(outdoorYardPhotoIds.slice(2))}
+                layout="feature"
+                columns={2}
+                aspectRatio={overheadAspectRatio}
+              />
             </div>
           </div>
         </section>

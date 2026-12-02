@@ -1,7 +1,8 @@
 /**
  * Photographs of 409 Wilson Street, downloaded from https://joprealty.com/photos/.
- * Captions describe what each file shows. Ceiling copy uses "20-ft ceiling height"
- * or "20 ft ceilings" only.
+ * `alt` is the accessible description shown to screen readers and search engines.
+ * `caption` and `label` are source notes only and are not rendered under photos.
+ * Ceiling copy uses "20-ft ceiling height" or "20 ft ceilings" only.
  */
 
 export type PropertyPhoto = {
@@ -180,16 +181,24 @@ export const interiorPhotoIds = [
   "shop-bathroom",
 ] as const satisfies readonly PhotoId[];
 
-/** Curated homepage grid. Large feature photos are shown elsewhere on the page. */
+/**
+ * Homepage gallery. The first four share a 16:9 frame.
+ * The last two are overhead photos and use `overheadAspectRatio`.
+ * Large feature photos are shown elsewhere on the page.
+ */
 export const homepageGalleryIds = [
-  "shop-front-building",
   "right-front",
   "side-yard",
+  "entering-view-inside",
+  "shop-front-building",
   "shop-overhead-outside",
   "outdoor-overhead-door",
-  "entering-view-inside",
 ] as const satisfies readonly PhotoId[];
 
+/** Shared frame for the two overhead photos so a row of borders lines up. */
+export const overheadAspectRatio = "1200 / 1137";
+
+/** First pair is framed 16:9. The last pair uses `overheadAspectRatio`. */
 export const outdoorYardPhotoIds = [
   "front-yard-spaces",
   "shop-front-building",
