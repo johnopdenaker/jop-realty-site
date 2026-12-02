@@ -3,10 +3,11 @@ import Link from "next/link";
 import { AccessPoints } from "@/components/AccessPoints";
 import { InquireSection } from "@/components/InquireSection";
 import { JsonLd } from "@/components/JsonLd";
-import { PropertyFrame } from "@/components/PropertyFrame";
+import { PhotoGrid, PropertyPhoto } from "@/components/PropertyPhoto";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SpecGrid } from "@/components/SpecGrid";
+import { homepageGalleryIds, photo, photos } from "@/lib/photos";
 import { structuredData } from "@/lib/structured-data";
 import {
   ADDRESS_LINE,
@@ -17,6 +18,7 @@ import {
   pageMetadata,
   PHONE_DISPLAY,
   PHONE_TEL,
+  PHOTOS_PATH,
   YARD_PATH,
   YARD_PHRASE,
 } from "@/lib/site";
@@ -101,7 +103,7 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-            <PropertyFrame variant="exterior" />
+            <PropertyPhoto photo={photo("front-building")} layout="hero" priority showLabel />
           </div>
         </section>
 
@@ -157,7 +159,10 @@ export default function HomePage() {
                 commercial and industrial use.
               </p>
             </div>
-            <PropertyFrame variant="interior" />
+            <div className="grid gap-8">
+              <PropertyPhoto photo={photo("indoors")} layout="feature" showLabel />
+              <PropertyPhoto photo={photo("ceiling")} layout="feature" showLabel />
+            </div>
           </div>
         </section>
 
@@ -188,7 +193,7 @@ export default function HomePage() {
           <div
             className={`${containerClass} grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-16`}
           >
-            <PropertyFrame variant="yard" />
+            <PropertyPhoto photo={photo("front-yard-spaces")} layout="feature" showLabel />
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
                 Same address
@@ -214,7 +219,38 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-white" aria-labelledby="faq-heading">
+        <section className="border-t border-line bg-white" aria-labelledby="gallery-heading">
+          <div className={`${containerClass} py-20 sm:py-28`}>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
+                  Photographs
+                </p>
+                <h2
+                  id="gallery-heading"
+                  className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl"
+                >
+                  Exterior, doors, interior, and yard
+                </h2>
+                <p className="mt-5 text-lg leading-8 text-muted">
+                  A short set of photos from the property. The full set is on the photos
+                  page.
+                </p>
+              </div>
+              <Link
+                href={PHOTOS_PATH}
+                className="inline-flex min-h-12 shrink-0 items-center justify-center border border-blue px-5 text-sm font-semibold text-blue hover:bg-mist"
+              >
+                View all property photos
+              </Link>
+            </div>
+            <div className="mt-10">
+              <PhotoGrid photos={photos(homepageGalleryIds)} />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-line bg-white" aria-labelledby="faq-heading">
           <div className={`${containerClass} py-20 sm:py-28`}>
             <h2
               id="faq-heading"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_TEL, PHOTOS_PATH, YARD_PATH } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -21,7 +21,15 @@ export default function NotFound() {
           That page is not on this site
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
-          The property information lives on the homepage and the outdoor storage page.
+          The property information lives on the homepage, the{" "}
+          <Link href={PHOTOS_PATH} className="font-semibold text-blue underline decoration-line underline-offset-4">
+            photos
+          </Link>{" "}
+          page, and the{" "}
+          <Link href={YARD_PATH} className="font-semibold text-blue underline decoration-line underline-offset-4">
+            outdoor storage
+          </Link>{" "}
+          page.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link

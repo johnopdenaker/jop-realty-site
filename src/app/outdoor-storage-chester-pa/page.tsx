@@ -3,10 +3,11 @@ import Link from "next/link";
 import { AccessPoints } from "@/components/AccessPoints";
 import { InquireSection } from "@/components/InquireSection";
 import { JsonLd } from "@/components/JsonLd";
-import { PropertyFrame } from "@/components/PropertyFrame";
+import { PhotoGrid, PropertyPhoto } from "@/components/PropertyPhoto";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SpecGrid } from "@/components/SpecGrid";
+import { outdoorYardPhotoIds, photo, photos } from "@/lib/photos";
 import { structuredData } from "@/lib/structured-data";
 import {
   ADDRESS_LINE,
@@ -15,6 +16,7 @@ import {
   pageMetadata,
   PHONE_DISPLAY,
   PHONE_TEL,
+  PHOTOS_PATH,
   YARD_DESCRIPTION,
   YARD_PATH,
   YARD_PHRASE,
@@ -84,7 +86,7 @@ export default function OutdoorStoragePage() {
                 </a>
               </div>
             </div>
-            <PropertyFrame variant="yard" />
+            <PropertyPhoto photo={photo("side-yard")} layout="hero" priority showLabel />
           </div>
         </section>
 
@@ -132,7 +134,40 @@ export default function OutdoorStoragePage() {
           </div>
         </section>
 
-        <section id="property" className="scroll-mt-28 bg-white" aria-labelledby="building-heading">
+        <section className="border-t border-line bg-white" aria-labelledby="doors-heading">
+          <div className={`${containerClass} py-20 sm:py-28`}>
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
+                On the ground
+              </p>
+              <h2
+                id="doors-heading"
+                className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl"
+              >
+                Yard and overhead doors
+              </h2>
+              <p className="mt-5 text-lg leading-8 text-muted">
+                The front yard, the shop front, and overhead views of the lot. The building
+                has 4 overhead doors (20 ft wide × 14 ft high: 3 front, 1 side).
+              </p>
+              <Link
+                href={PHOTOS_PATH}
+                className="mt-6 inline-block text-sm font-semibold text-blue underline decoration-line underline-offset-4"
+              >
+                View all property photos
+              </Link>
+            </div>
+            <div className="mt-10">
+              <PhotoGrid photos={photos(outdoorYardPhotoIds)} layout="feature" columns={2} />
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="property"
+          className="scroll-mt-28 border-t border-line bg-white"
+          aria-labelledby="building-heading"
+        >
           <div className={`${containerClass} py-20 sm:py-28`}>
             <div className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
