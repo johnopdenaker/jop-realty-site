@@ -3,15 +3,21 @@ import {
   BUSINESS_NAME,
   PHONE_DISPLAY,
   PHONE_TEL,
+  PHOTOS_PATH,
   YARD_PATH,
 } from "@/lib/site";
 
 export function SiteHeader({
   current,
 }: {
-  current: "home" | "yard";
+  current: "home" | "yard" | "photos";
 }) {
-  const inquireHref = current === "yard" ? `${YARD_PATH}#inquire` : "/#inquire";
+  const inquireHref =
+    current === "yard"
+      ? `${YARD_PATH}#inquire`
+      : current === "photos"
+        ? `${PHOTOS_PATH}#inquire`
+        : "/#inquire";
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-sm">
@@ -49,6 +55,15 @@ export function SiteHeader({
             }`}
           >
             Outdoor storage
+          </Link>
+          <Link
+            href={PHOTOS_PATH}
+            aria-current={current === "photos" ? "page" : undefined}
+            className={`shrink-0 py-1 text-sm font-semibold hover:text-blue ${
+              current === "photos" ? "text-blue" : "text-ink"
+            }`}
+          >
+            Photos
           </Link>
           <Link
             href={inquireHref}

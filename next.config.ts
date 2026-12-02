@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    localPatterns: [
+      {
+        pathname: "/photos/**",
+        search: "",
+      },
+    ],
   },
   turbopack: {
     rules: {
@@ -28,7 +34,6 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      { source: "/photos", destination: "/", permanent: true },
       {
         source: "/industrial-space-near-philadelphia",
         destination: "/",

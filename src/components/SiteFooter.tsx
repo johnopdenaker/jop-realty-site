@@ -8,6 +8,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
+  PHOTOS_PATH,
   STREET,
   YARD_PATH,
 } from "@/lib/site";
@@ -69,6 +70,11 @@ export function SiteFooter() {
             <li>
               <Link className="text-ink underline decoration-line underline-offset-4 hover:text-blue" href={YARD_PATH}>
                 Outdoor storage in Chester, PA
+              </Link>
+            </li>
+            <li>
+              <Link className="text-ink underline decoration-line underline-offset-4 hover:text-blue" href={PHOTOS_PATH}>
+                Property photos
               </Link>
             </li>
             <li>

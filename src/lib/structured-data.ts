@@ -13,6 +13,7 @@ import {
   PHONE_SCHEMA,
   POSTAL_CODE,
   REGION,
+  PHOTOS_PATH,
   SITE_URL,
   STREET,
   YARD_PATH,
@@ -34,7 +35,7 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
         url: `${SITE_URL}/`,
         telephone: PHONE_SCHEMA,
         email: EMAIL_INFO,
-        image: `${SITE_URL}/opengraph-image`,
+        image: `${SITE_URL}/photos/front-building.jpg`,
         description: LISTING_DESCRIPTION,
         address: {
           "@type": "PostalAddress",
@@ -85,6 +86,7 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
         url: `${SITE_URL}/`,
         description: LISTING_DESCRIPTION,
         telephone: PHONE_SCHEMA,
+        image: `${SITE_URL}/photos/front-building.jpg`,
         address: {
           "@type": "PostalAddress",
           streetAddress: STREET,
@@ -142,7 +144,10 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
         name: pageName,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#listing` },
-        primaryImageOfPage: `${SITE_URL}${pagePath === YARD_PATH ? YARD_PATH : ""}/opengraph-image`,
+        primaryImageOfPage:
+          pagePath === PHOTOS_PATH
+            ? `${SITE_URL}/photos/front-building.jpg`
+            : `${SITE_URL}${pagePath === YARD_PATH ? YARD_PATH : ""}/opengraph-image`,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
       {
