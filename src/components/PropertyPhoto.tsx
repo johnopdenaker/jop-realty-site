@@ -12,18 +12,19 @@ export function PropertyPhoto({
   photo,
   priority = false,
   layout = "feature",
-  showLabel = false,
+  aspectRatio,
 }: {
   photo: Photo;
   priority?: boolean;
   layout?: keyof typeof sizesByLayout;
-  showLabel?: boolean;
+  /** Shared frame for a row. `object-cover` crops overflow so borders line up. */
+  aspectRatio?: string;
 }) {
   return (
     <figure className="m-0">
       <div
         className="relative w-full overflow-hidden border border-line bg-mist"
-        style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+        style={{ aspectRatio: aspectRatio ?? `${photo.width} / ${photo.height}` }}
       >
         <Image
           src={photo.src}
@@ -34,14 +35,6 @@ export function PropertyPhoto({
           className="object-cover"
         />
       </div>
-      <figcaption className="mt-3 flex flex-col gap-1 text-sm leading-6 text-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <span>{photo.caption}</span>
-        {showLabel ? (
-          <span className="shrink-0 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
-            {photo.label}
-          </span>
-        ) : null}
-      </figcaption>
     </figure>
   );
 }
@@ -50,18 +43,20 @@ export function PhotoGrid({
   photos,
   layout = "grid",
   columns = 3,
+  aspectRatio,
 }: {
   photos: Photo[];
   layout?: keyof typeof sizesByLayout;
   columns?: 2 | 3;
+  aspectRatio?: string;
 }) {
   const columnClass = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
 
   return (
-    <ul className={`grid items-start gap-x-6 gap-y-10 ${columnClass}`}>
+    <ul className={`grid items-start gap-6 ${columnClass}`}>
       {photos.map((item) => (
         <li key={item.id}>
-          <PropertyPhoto photo={item} layout={layout} />
+          <PropertyPhoto photo={item} layout={layout} aspectRatio={aspectRatio} />
         </li>
       ))}
     </ul>

@@ -9,6 +9,7 @@ import { structuredData } from "@/lib/structured-data";
 import {
   exteriorPhotoIds,
   interiorPhotoIds,
+  overheadAspectRatio,
   photos,
   yardPhotoIds,
 } from "@/lib/photos";
@@ -144,8 +145,18 @@ export default function PhotosPage() {
                 </h2>
                 <p className="mt-5 text-lg leading-8 text-muted">{group.intro}</p>
               </div>
-              <div className="mt-10">
-                <PhotoGrid photos={photos(group.ids)} />
+              <div className="mt-10 grid gap-6">
+                {group.id === "yard" ? (
+                  <>
+                    <PhotoGrid photos={photos(group.ids.slice(0, 3))} />
+                    <PhotoGrid
+                      photos={photos(group.ids.slice(3))}
+                      aspectRatio={overheadAspectRatio}
+                    />
+                  </>
+                ) : (
+                  <PhotoGrid photos={photos(group.ids)} />
+                )}
               </div>
             </div>
           </section>
