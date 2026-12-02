@@ -34,6 +34,14 @@ export const PEDESTRIAN_DOORS = "2 pedestrian doors";
 /** Use this full phrase whenever the yard size is mentioned. */
 export const YARD_PHRASE = "~23,000 sq ft outdoor yard";
 
+/** Security and access facts. Keep this copy free of parenthetical notes. */
+export const SECURITY_HIGHLIGHT =
+  "The building is secured 24/7, the lot is fenced and gated, and the site is accessible to all types of tractor trailers.";
+export const SECURITY_SYSTEM =
+  "The building is secured with a state-of-the-art 24/7 security system featuring interior motion sensors, police and fire dispatch, and interior and exterior cameras.";
+export const SECURITY_LOT = "The lot is fenced and gated, with outdoor cameras.";
+export const TRAILER_ACCESS = "The site is accessible to all types of tractor trailers.";
+
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=409+Wilson+Street%2C+Chester%2C+PA+19013";
 
@@ -51,7 +59,7 @@ export const PHOTOS_TITLE = "Property Photos Chester PA";
 export const PHOTOS_DESCRIPTION =
   "Exterior, interior, overhead door, and outdoor yard photos of the property at 409 Wilson Street, Chester, PA 19013. Call (610) 813-1014.";
 
-export const LISTING_DESCRIPTION = `${BUILDING_AREA} commercial and industrial building at ${ADDRESS_LINE}, with ${CEILING}, ${OVERHEAD_DOORS}, ${PEDESTRIAN_DOORS}, and a ${YARD_PHRASE}.`;
+export const LISTING_DESCRIPTION = `${BUILDING_AREA} commercial and industrial building at ${ADDRESS_LINE}, with ${CEILING}, ${OVERHEAD_DOORS}, ${PEDESTRIAN_DOORS}, and a ${YARD_PHRASE}. ${SECURITY_HIGHLIGHT}`;
 
 export const containerClass = "mx-auto w-full max-w-[1120px] px-5 sm:px-8";
 
