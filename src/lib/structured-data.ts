@@ -124,6 +124,22 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
           },
           {
             "@type": "PropertyValue",
+            name: "Security",
+            value:
+              "State-of-the-art 24/7 security system with interior motion sensors, police and fire dispatch, and interior and exterior cameras",
+          },
+          {
+            "@type": "PropertyValue",
+            name: "Lot",
+            value: "Fenced and gated, with outdoor cameras",
+          },
+          {
+            "@type": "PropertyValue",
+            name: "Tractor-trailer access",
+            value: "Accessible to all types of tractor trailers",
+          },
+          {
+            "@type": "PropertyValue",
             name: "Outdoor yard",
             value: YARD_PHRASE,
           },

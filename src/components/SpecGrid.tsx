@@ -1,4 +1,4 @@
-import { YARD_PHRASE } from "@/lib/site";
+import { SECURITY_LOT, SECURITY_SYSTEM, TRAILER_ACCESS, YARD_PHRASE } from "@/lib/site";
 
 const buildingSpecs = [
   {
@@ -20,6 +20,23 @@ const buildingSpecs = [
 ];
 
 export function SpecGrid({ yardFirst = false }: { yardFirst?: boolean }) {
+  const security = (
+    <li className="border border-line bg-white p-6 sm:col-span-2 sm:p-8">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
+        Security and access
+      </p>
+      <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[1.75rem]">
+        24/7 security and trailer access
+      </h3>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-8">
+        <p className="text-[15px] leading-7 text-muted">{SECURITY_SYSTEM}</p>
+        <p className="text-[15px] leading-7 text-muted">
+          {SECURITY_LOT} {TRAILER_ACCESS}
+        </p>
+      </div>
+    </li>
+  );
+
   const yard = (
     <li className="border border-line bg-white p-6 sm:col-span-2 sm:p-8">
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue">
@@ -46,8 +63,10 @@ export function SpecGrid({ yardFirst = false }: { yardFirst?: boolean }) {
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
+      {yardFirst ? security : null}
       {yardFirst ? yard : null}
       {building}
+      {yardFirst ? null : security}
       {yardFirst ? null : yard}
     </ul>
   );

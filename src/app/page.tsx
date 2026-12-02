@@ -19,6 +19,7 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   PHOTOS_PATH,
+  SECURITY_HIGHLIGHT,
   YARD_PATH,
   YARD_PHRASE,
 } from "@/lib/site";
@@ -33,7 +34,7 @@ const faqs = [
   {
     question: "What are the building specifications?",
     answer:
-      "The commercial and industrial building is 6,000 sq ft, with a 20-ft ceiling height, 4 overhead doors (20 ft wide × 14 ft high: 3 front, 1 side), and 2 pedestrian doors.",
+      `The commercial and industrial building is 6,000 sq ft, with a 20-ft ceiling height, 4 overhead doors (20 ft wide × 14 ft high: 3 front, 1 side), and 2 pedestrian doors. ${SECURITY_HIGHLIGHT}`,
   },
   {
     question: "How large is the outdoor yard?",
@@ -82,7 +83,7 @@ export default function HomePage() {
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
                 {BUSINESS_NAME} owns and leases a 6,000 sq ft building at {ADDRESS_LINE}.
                 It is warehouse space near Philadelphia and flex space near I-95, with a{" "}
-                {YARD_PHRASE} on the same site.
+                {YARD_PHRASE} on the same site. {SECURITY_HIGHLIGHT}
               </p>
               <p className="mt-4 max-w-xl text-lg leading-8 text-muted">
                 You deal with the owner. There is one property here, not a set of listings
@@ -152,7 +153,8 @@ export default function HomePage() {
                 The building works as warehouse space near Philadelphia for storage and
                 staging, and as flex space near I-95 for a shop or a mixed operation.
                 Overhead doors face the front and the side, with pedestrian doors for
-                daily access.
+                daily access. The site is accessible to all types of tractor trailers,
+                and the building is secured 24/7 with interior and exterior cameras.
               </p>
               <p className="mt-4 text-lg leading-8 text-muted">
                 Interior volume is a {`20-ft ceiling height`} — 20 ft ceilings suited to

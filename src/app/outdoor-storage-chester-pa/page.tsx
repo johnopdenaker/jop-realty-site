@@ -114,7 +114,9 @@ export default function OutdoorStoragePage() {
               <li className="border border-line bg-white p-6">
                 <h3 className="font-display text-xl font-semibold text-ink">Trucks and trailers</h3>
                 <p className="mt-3 text-[15px] leading-7 text-muted">
-                  Yard area for commercial vehicles, box trucks, and trailers.
+                  Yard area for commercial vehicles, box trucks, and trailers. The lot is
+                  fenced and gated, with outdoor cameras, and the site is accessible to all
+                  types of tractor trailers.
                 </p>
               </li>
               <li className="border border-line bg-white p-6">
