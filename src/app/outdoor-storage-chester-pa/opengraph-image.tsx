@@ -1,7 +1,7 @@
 import { ogContentType, ogSize, renderOgImage } from "@/lib/og";
 
 export const alt =
-  "Outdoor storage in Chester, PA at 409 Wilson Street — JOP Realty, LLC. The yard is a ~23,000 sq ft outdoor yard (photo-based estimate; not surveyed).";
+  "Outdoor storage in Chester, PA at 409 Wilson Street — JOP Realty, LLC. The yard is a ~23,000 sq ft outdoor yard.";
 export const size = ogSize;
 export const contentType = ogContentType;
 

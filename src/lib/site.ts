@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 
 /**
  * Standing facts for JOP Realty, LLC.
- * Do not add another phone number, a price, or a yard size that omits
- * the photo-based label. Describe ceilings only as "20-ft ceiling height"
- * or "20 ft ceilings".
+ * Do not add another phone number or a price. Describe ceilings only as
+ * "20-ft ceiling height" or "20 ft ceilings".
  */
 
 export const SITE_URL = "https://joprealty.com";
@@ -33,8 +32,7 @@ export const OVERHEAD_DOORS =
 export const PEDESTRIAN_DOORS = "2 pedestrian doors";
 
 /** Use this full phrase whenever the yard size is mentioned. */
-export const YARD_PHRASE =
-  "~23,000 sq ft outdoor yard (photo-based estimate; not surveyed)";
+export const YARD_PHRASE = "~23,000 sq ft outdoor yard";
 
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=409+Wilson+Street%2C+Chester%2C+PA+19013";
@@ -46,7 +44,7 @@ export const HOME_DESCRIPTION =
 export const YARD_PATH = "/outdoor-storage-chester-pa";
 export const YARD_TITLE = "Outdoor Storage Chester PA";
 export const YARD_DESCRIPTION =
-  "Outdoor storage in Chester, PA at 409 Wilson Street: a ~23,000 sq ft outdoor yard (photo-based estimate; not surveyed). Call (610) 813-1014.";
+  "Outdoor storage in Chester, PA at 409 Wilson Street: a ~23,000 sq ft outdoor yard. Call (610) 813-1014.";
 
 export const PHOTOS_PATH = "/photos";
 export const PHOTOS_TITLE = "Property Photos Chester PA";

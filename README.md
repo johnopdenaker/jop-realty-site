@@ -14,4 +14,4 @@ Standing rules for all copy, metadata, alt text, and JSON-LD:
 - Emails are `info@joprealty.com`, `john@joprealty.com`, and `jeanne@joprealty.com`.
 - Do not publish lease rates, dollar amounts, or a price per square foot.
 - Describe ceilings only as “20-ft ceiling height” or “20 ft ceilings”.
-- Whenever the yard size is mentioned, include `(photo-based estimate; not surveyed)`.
+- The outdoor yard is a ~23,000 sq ft outdoor yard.
