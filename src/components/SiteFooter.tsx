@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ADDRESS_LINE,
@@ -12,6 +13,9 @@ import {
   STREET,
   YARD_PATH,
 } from "@/lib/site";
+
+const ENTERPRISES_NAME = "JOP Enterprises, Inc.";
+const ENTERPRISES_URL = "https://jopenterprisesinc.com";
 
 export function SiteFooter() {
   return (
@@ -88,6 +92,28 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-col items-start gap-3 px-5 py-8 sm:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+            Affiliated company
+          </p>
+          <a
+            href={ENTERPRISES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ENTERPRISES_NAME}
+            className="inline-flex w-fit border border-line bg-white px-3.5 py-2.5 transition-colors hover:border-blue"
+          >
+            <Image
+              src="/jop-enterprises-logo.svg"
+              alt={ENTERPRISES_NAME}
+              width={310}
+              height={210}
+              className="h-20 w-auto sm:h-24"
+            />
+          </a>
         </div>
       </div>
       <div className="border-t border-line">
