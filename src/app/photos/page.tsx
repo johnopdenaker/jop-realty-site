@@ -35,12 +35,21 @@ export const metadata: Metadata = {
         width: 1200,
         height: 675,
         alt: "Front of the building at 409 Wilson Street, Chester, PA",
+        type: "image/jpeg",
       },
     ],
   },
   twitter: {
     ...metadataBase.twitter,
-    images: ["/photos/front-building.jpg"],
+    images: [
+      {
+        url: "/photos/front-building.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Front of the building at 409 Wilson Street, Chester, PA",
+        type: "image/jpeg",
+      },
+    ],
   },
 };
 

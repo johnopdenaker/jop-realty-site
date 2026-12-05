@@ -52,7 +52,7 @@ export const HOME_DESCRIPTION =
 export const YARD_PATH = "/outdoor-storage-chester-pa";
 export const YARD_TITLE = "Outdoor Storage Chester PA";
 export const YARD_DESCRIPTION =
-  "Outdoor storage in Chester, PA at 409 Wilson Street: a ~23,000 sq ft outdoor yard. Call (610) 813-1014.";
+  "Outdoor storage in Chester, PA at 409 Wilson Street: a ~23,000 sq ft fenced and gated yard, accessible to tractor trailers. Call (610) 813-1014.";
 
 export const PHOTOS_PATH = "/photos";
 export const PHOTOS_TITLE = "Property Photos Chester PA";
