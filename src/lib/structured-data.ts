@@ -52,6 +52,7 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
         },
         hasMap:
           "https://www.google.com/maps/search/?api=1&query=409+Wilson+Street%2C+Chester%2C+PA+19013",
+        sameAs: ["https://www.google.com/maps?cid=12832906232625687569"],
         areaServed: {
           "@type": "City",
           name: "Chester",

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  BUSINESS_NAME,
   PHONE_DISPLAY,
   PHONE_TEL,
   PHOTOS_PATH,
@@ -26,7 +25,7 @@ export function SiteHeader({
         <Link
           href="/"
           className="flex shrink-0 items-center gap-3"
-          aria-label={`${BUSINESS_NAME}, home`}
+          aria-label="JOP Realty LLC · Chester, PA, home"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
