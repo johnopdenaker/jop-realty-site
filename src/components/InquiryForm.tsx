@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { sendGaEvent } from "@/lib/ga";
 import { EMAIL_INFO, INTERESTS, type Interest } from "@/lib/site";
 
 export function InquiryForm({
@@ -40,6 +41,7 @@ export function InquiryForm({
     ].join("\n");
 
     const href = `mailto:${EMAIL_INFO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    sendGaEvent("generate_lead", { form_id: idPrefix });
     setStatus("ready");
     window.location.href = href;
   }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { BUSINESS_NAME, SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   );
