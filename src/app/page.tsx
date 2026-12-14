@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     question: "How do I ask about availability?",
-    answer: `Email info@joprealty.com, john@joprealty.com, or jeanne@joprealty.com, or call ${PHONE_DISPLAY}. The inquiry form opens a pre-addressed email to info@joprealty.com.`,
+    answer: `Email info@joprealty.com, john@joprealty.com, or jeanne@joprealty.com, or call ${PHONE_DISPLAY}. The inquiry form sends your message to info@joprealty.com.`,
   },
 ];
 
@@ -60,9 +60,12 @@ export default function HomePage() {
   return (
     <>
       <JsonLd
-        data={structuredData("/", `${HOME_TITLE} | JOP Realty`, [
-          { name: "Home", path: "/" },
-        ])}
+        data={structuredData(
+          "/",
+          `${HOME_TITLE} | JOP Realty`,
+          [{ name: "Home", path: "/" }],
+          faqs,
+        )}
       />
       <SiteHeader current="home" />
       <main id="main">

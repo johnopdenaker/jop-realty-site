@@ -22,11 +22,7 @@ export function SiteHeader({
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-sm">
       <div className="h-1 bg-blue" aria-hidden="true" />
       <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-4 sm:px-8">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-3"
-          aria-label="JOP Realty LLC · Chester, PA, home"
-        >
+        <Link href="/" className="flex shrink-0 items-center gap-3">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="124 24.7 752 950.3"
@@ -57,6 +53,7 @@ export function SiteHeader({
             <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
               LLC · Chester, PA
             </span>
+            <span className="sr-only">, home</span>
           </span>
         </Link>
         <a
