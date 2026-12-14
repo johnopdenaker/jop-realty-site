@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PHOTOS_PATH, SITE_URL, YARD_PATH } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-02");
+  const lastModified = new Date("2026-12-14");
 
   return [
     {

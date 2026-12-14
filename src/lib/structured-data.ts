@@ -22,7 +22,12 @@ import {
 
 type Crumb = { name: string; path: string };
 
-export function structuredData(pagePath: string, pageName: string, crumbs: Crumb[]) {
+export function structuredData(
+  pagePath: string,
+  pageName: string,
+  crumbs: Crumb[],
+  faqs?: readonly { question: string; answer: string }[],
+) {
   const pageUrl = pagePath === "/" ? `${SITE_URL}/` : `${SITE_URL}${pagePath}`;
 
   return {
@@ -166,7 +171,26 @@ export function structuredData(pagePath: string, pageName: string, crumbs: Crumb
             ? `${SITE_URL}/photos/front-building.jpg`
             : `${SITE_URL}${pagePath === YARD_PATH ? YARD_PATH : ""}/opengraph-image`,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        ...(faqs?.length ? { hasPart: { "@id": `${pageUrl}#faq` } } : {}),
       },
+      ...(faqs?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${pageUrl}#faq`,
+              url: pageUrl,
+              isPartOf: { "@id": `${pageUrl}#webpage` },
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,

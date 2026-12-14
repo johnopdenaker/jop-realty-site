@@ -1,8 +1,18 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import { submitInquiry } from "@/app/inquiry/actions";
 import { sendGaEvent } from "@/lib/ga";
-import { EMAIL_INFO, INTERESTS, type Interest } from "@/lib/site";
+import type { InquiryState } from "@/lib/inquiry";
+import { EMAIL_INFO, INTERESTS, TIMING_OPTIONS, type Interest } from "@/lib/site";
+
+const initialState: InquiryState = {
+  status: "idle",
+  message: "",
+  track: false,
+  mailtoHref: "",
+  nonce: "",
+};
 
 export function InquiryForm({
   defaultInterest = "Warehouse or industrial",
@@ -11,52 +21,46 @@ export function InquiryForm({
   defaultInterest?: Interest;
   idPrefix?: string;
 }) {
-  const [status, setStatus] = useState<"idle" | "ready">("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const tracked = useRef("");
+  const [state, formAction, pending] = useActionState(submitInquiry, initialState);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+  useEffect(() => {
+    if (state.status !== "sent" && state.status !== "mailto") return;
 
-    const data = new FormData(form);
-    const trap = String(data.get("company_website") ?? "").trim();
-    if (trap) return;
+    if (state.track && state.nonce && tracked.current !== state.nonce) {
+      let alreadyTracked = false;
+      const key = `jop-lead-${state.nonce}`;
+      try {
+        alreadyTracked = sessionStorage.getItem(key) === "1";
+        if (!alreadyTracked) sessionStorage.setItem(key, "1");
+      } catch {
+        alreadyTracked = false;
+      }
+      if (!alreadyTracked) {
+        tracked.current = state.nonce;
+        sendGaEvent("generate_lead", {
+          form_id: idPrefix,
+          method: state.status === "sent" ? "server" : "mailto",
+          transport_type: "beacon",
+        });
+        if (state.status === "mailto" && state.mailtoHref.startsWith(`mailto:${EMAIL_INFO}?`)) {
+          window.location.href = state.mailtoHref;
+        }
+      }
+    }
 
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const phone = String(data.get("phone") ?? "").trim();
-    const interest = String(data.get("interest") ?? "").trim();
-    const timing = String(data.get("timing") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    formRef.current?.reset();
+  }, [state, idPrefix]);
 
-    const subject = "Leasing inquiry — 409 Wilson Street, Chester, PA";
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      `Interest: ${interest}`,
-      `Timing: ${timing || "Not provided"}`,
-      "",
-      message,
-    ].join("\n");
-
-    const href = `mailto:${EMAIL_INFO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    sendGaEvent("generate_lead", { form_id: idPrefix });
-    setStatus("ready");
-    window.location.href = href;
-  }
+  const mailtoReady =
+    state.status === "mailto" && state.mailtoHref.startsWith(`mailto:${EMAIL_INFO}?`);
 
   return (
-    <form
-      onSubmit={onSubmit}
-      action={`mailto:${EMAIL_INFO}`}
-      method="post"
-      encType="text/plain"
-      className="relative border border-line bg-white p-6 sm:p-8"
-    >
+    <form ref={formRef} action={formAction} className="relative border border-line bg-white p-6 sm:p-8">
       <p className="text-sm leading-6 text-muted">
-        Required fields are marked. This opens an email to {EMAIL_INFO} on your device.
-        Nothing is stored on this website.
+        Required fields are marked. Your inquiry goes to {EMAIL_INFO}. Nothing is stored on this
+        website.
       </p>
       <div className="mt-6 grid gap-5">
         <Field id={`${idPrefix}-name`} label="Name" required>
@@ -108,9 +112,9 @@ export function InquiryForm({
         <Field id={`${idPrefix}-timing`} label="Timing">
           <select id={`${idPrefix}-timing`} name="timing" defaultValue="" className={inputClass}>
             <option value="">Select if you know</option>
-            <option>As soon as space is available</option>
-            <option>Within the next few months</option>
-            <option>Planning further ahead</option>
+            {TIMING_OPTIONS.map((timing) => (
+              <option key={timing}>{timing}</option>
+            ))}
           </select>
         </Field>
         <Field id={`${idPrefix}-message`} label="What you need" required>
@@ -123,16 +127,41 @@ export function InquiryForm({
             placeholder="Use, rough amount of space, and whether you need the building, the yard, or both."
           />
         </Field>
+        <input type="hidden" name="form_id" value={idPrefix} />
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center justify-center bg-blue px-5 text-sm font-semibold text-white hover:bg-navy"
+          disabled={pending}
+          aria-busy={pending}
+          className="inline-flex min-h-12 items-center justify-center bg-blue px-5 text-sm font-semibold text-white hover:bg-navy disabled:opacity-70"
         >
           Email this inquiry
         </button>
-        {status === "ready" ? (
+        {state.status === "sent" ? (
           <p role="status" className="text-sm leading-6 text-ink">
-            Your email app should open with this inquiry addressed to {EMAIL_INFO}. If it does
-            not, use the email link beside the form.
+            {state.message}
+          </p>
+        ) : null}
+        {state.status === "mailto" ? (
+          <p role="status" className="text-sm leading-6 text-ink">
+            {state.message.endsWith("use the email link beside the form.") && mailtoReady ? (
+              <>
+                {state.message.replace(/use the email link beside the form\.$/, "")}
+                <a
+                  href={state.mailtoHref}
+                  className="font-semibold text-blue underline decoration-line underline-offset-4"
+                >
+                  open the email
+                </a>{" "}
+                or use the email link beside the form.
+              </>
+            ) : (
+              state.message
+            )}
+          </p>
+        ) : null}
+        {state.status === "invalid" ? (
+          <p role="alert" className="text-sm leading-6 text-ink">
+            {state.message}
           </p>
         ) : null}
       </div>
