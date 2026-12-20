@@ -31,7 +31,9 @@ export function PropertyPhoto({
           alt={photo.alt}
           fill
           sizes={sizesByLayout[layout]}
-          priority={priority}
+          preload={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="object-cover"
         />
       </div>

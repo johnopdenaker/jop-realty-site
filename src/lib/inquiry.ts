@@ -21,12 +21,23 @@ const MAX_MESSAGE = 4000;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 8;
 
+export type InquiryField =
+  | "name"
+  | "email"
+  | "phone"
+  | "interest"
+  | "timing"
+  | "message";
+
+export type InquiryFieldErrors = Partial<Record<InquiryField, string>>;
+
 export type InquiryState = {
   status: "idle" | "sent" | "mailto" | "invalid";
   message: string;
   track: boolean;
   mailtoHref: string;
   nonce: string;
+  fieldErrors: InquiryFieldErrors;
 };
 
 export type ValidInquiry = {
@@ -63,7 +74,9 @@ export function validateInquiry(input: {
   timing: string;
   message: string;
   formId: string;
-}): { ok: true; inquiry: ValidInquiry } | { ok: false; message: string } {
+}):
+  | { ok: true; inquiry: ValidInquiry }
+  | { ok: false; message: string; fieldErrors: InquiryFieldErrors } {
   const name = singleLine(input.name, 120);
   const email = singleLine(input.email, 254).toLowerCase();
   const phone = singleLine(input.phone, 40);
@@ -71,21 +84,33 @@ export function validateInquiry(input: {
   const timing = singleLine(input.timing, 80);
   const message = input.message.replace(/\0/g, "").replace(/\r\n/g, "\n").trim();
   const formId = /^[a-z0-9-]{1,40}$/.test(input.formId) ? input.formId : "inquiry";
+  const fieldErrors: InquiryFieldErrors = {};
 
-  if (!name) return { ok: false, message: "Enter your name." };
+  if (!name) fieldErrors.name = "Enter your name.";
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
-    return { ok: false, message: "Enter a valid email address." };
+    fieldErrors.email = "Enter a valid email address.";
   }
   if (phone && !/^[0-9+().\-\s]{7,40}$/.test(phone)) {
-    return { ok: false, message: "Enter a phone number, or leave that field blank." };
+    fieldErrors.phone = "Enter a phone number, or leave that field blank.";
   }
-  if (!isInterest(interest)) return { ok: false, message: "Choose a space of interest." };
+  if (!isInterest(interest)) fieldErrors.interest = "Choose a space of interest.";
   if (timing && !TIMING_OPTIONS.includes(timing as (typeof TIMING_OPTIONS)[number])) {
-    return { ok: false, message: "Choose a timing option, or leave it blank." };
+    fieldErrors.timing = "Choose a timing option, or leave it blank.";
   }
-  if (!message) return { ok: false, message: "Tell us what you need." };
-  if (message.length > MAX_MESSAGE) {
-    return { ok: false, message: "Shorten the message and try again." };
+  if (!message) fieldErrors.message = "Tell us what you need.";
+  else if (message.length > MAX_MESSAGE) {
+    fieldErrors.message = "Shorten the message and try again.";
+  }
+
+  const firstError = (
+    ["name", "email", "phone", "interest", "timing", "message"] as const
+  ).find((field) => fieldErrors[field]);
+  if (firstError || !isInterest(interest)) {
+    return {
+      ok: false,
+      message: firstError ? (fieldErrors[firstError] ?? "") : "Choose a space of interest.",
+      fieldErrors,
+    };
   }
 
   return {

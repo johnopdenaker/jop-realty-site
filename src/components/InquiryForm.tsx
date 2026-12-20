@@ -1,9 +1,21 @@
 "use client";
 
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { submitInquiry } from "@/app/inquiry/actions";
 import { sendGaEvent } from "@/lib/ga";
-import type { InquiryState } from "@/lib/inquiry";
+import {
+  validateInquiry,
+  type InquiryField,
+  type InquiryFieldErrors,
+  type InquiryState,
+} from "@/lib/inquiry";
 import { EMAIL_INFO, INTERESTS, TIMING_OPTIONS, type Interest } from "@/lib/site";
 
 const initialState: InquiryState = {
@@ -12,7 +24,17 @@ const initialState: InquiryState = {
   track: false,
   mailtoHref: "",
   nonce: "",
+  fieldErrors: {},
 };
+
+const fieldOrder: InquiryField[] = [
+  "name",
+  "email",
+  "phone",
+  "interest",
+  "timing",
+  "message",
+];
 
 export function InquiryForm({
   defaultInterest = "Warehouse or industrial",
@@ -24,6 +46,14 @@ export function InquiryForm({
   const formRef = useRef<HTMLFormElement>(null);
   const tracked = useRef("");
   const [state, formAction, pending] = useActionState(submitInquiry, initialState);
+  const [clientErrors, setClientErrors] = useState<InquiryFieldErrors>({});
+
+  const fieldErrors =
+    Object.keys(clientErrors).length > 0
+      ? clientErrors
+      : state.status === "invalid"
+        ? state.fieldErrors
+        : {};
 
   useEffect(() => {
     if (state.status !== "sent" && state.status !== "mailto") return;
@@ -53,27 +83,84 @@ export function InquiryForm({
     formRef.current?.reset();
   }, [state, idPrefix]);
 
+  useEffect(() => {
+    if (state.status !== "invalid") return;
+    const firstInvalid = fieldOrder.find((field) => state.fieldErrors[field]);
+    if (!firstInvalid) return;
+    const control = formRef.current?.elements.namedItem(firstInvalid);
+    if (control instanceof HTMLElement) control.focus();
+  }, [state]);
+
   const mailtoReady =
     state.status === "mailto" && state.mailtoHref.startsWith(`mailto:${EMAIL_INFO}?`);
 
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    if (pending) {
+      event.preventDefault();
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const parsed = validateInquiry({
+      name: fieldValue(formData, "name"),
+      email: fieldValue(formData, "email"),
+      phone: fieldValue(formData, "phone"),
+      interest: fieldValue(formData, "interest"),
+      timing: fieldValue(formData, "timing"),
+      message: fieldValue(formData, "message"),
+      formId: fieldValue(formData, "form_id"),
+    });
+
+    if (!parsed.ok) {
+      event.preventDefault();
+      setClientErrors(parsed.fieldErrors);
+      const firstInvalid = fieldOrder.find((field) => parsed.fieldErrors[field]);
+      if (firstInvalid) {
+        const control = event.currentTarget.elements.namedItem(firstInvalid);
+        if (control instanceof HTMLElement) control.focus();
+      }
+      return;
+    }
+
+    setClientErrors({});
+  }
+
   return (
-    <form ref={formRef} action={formAction} className="relative border border-line bg-white p-6 sm:p-8">
+    <form
+      ref={formRef}
+      action={formAction}
+      noValidate
+      onSubmit={onSubmit}
+      className="relative border border-line bg-white p-6 sm:p-8"
+    >
       <p className="text-sm leading-6 text-muted">
         Required fields are marked. Your inquiry goes to {EMAIL_INFO}. Nothing is stored on this
         website.
       </p>
       <div className="mt-6 grid gap-5">
-        <Field id={`${idPrefix}-name`} label="Name" required>
+        <Field
+          id={`${idPrefix}-name`}
+          label="Name"
+          required
+          error={fieldErrors.name}
+        >
           <input
             id={`${idPrefix}-name`}
             name="name"
             type="text"
             required
             autoComplete="name"
+            aria-invalid={fieldErrors.name ? true : undefined}
+            aria-describedby={fieldErrors.name ? `${idPrefix}-name-error` : undefined}
             className={inputClass}
           />
         </Field>
-        <Field id={`${idPrefix}-email`} label="Email" required>
+        <Field
+          id={`${idPrefix}-email`}
+          label="Email"
+          required
+          error={fieldErrors.email}
+        >
           <input
             id={`${idPrefix}-email`}
             name="email"
@@ -81,25 +168,38 @@ export function InquiryForm({
             required
             autoComplete="email"
             inputMode="email"
+            aria-invalid={fieldErrors.email ? true : undefined}
+            aria-describedby={fieldErrors.email ? `${idPrefix}-email-error` : undefined}
             className={inputClass}
           />
         </Field>
-        <Field id={`${idPrefix}-phone`} label="Phone">
+        <Field id={`${idPrefix}-phone`} label="Phone" error={fieldErrors.phone}>
           <input
             id={`${idPrefix}-phone`}
             name="phone"
             type="tel"
             autoComplete="tel"
             inputMode="tel"
+            aria-invalid={fieldErrors.phone ? true : undefined}
+            aria-describedby={fieldErrors.phone ? `${idPrefix}-phone-error` : undefined}
             className={inputClass}
           />
         </Field>
-        <Field id={`${idPrefix}-interest`} label="Space of interest" required>
+        <Field
+          id={`${idPrefix}-interest`}
+          label="Space of interest"
+          required
+          error={fieldErrors.interest}
+        >
           <select
             id={`${idPrefix}-interest`}
             name="interest"
             required
             defaultValue={defaultInterest}
+            aria-invalid={fieldErrors.interest ? true : undefined}
+            aria-describedby={
+              fieldErrors.interest ? `${idPrefix}-interest-error` : undefined
+            }
             className={inputClass}
           >
             {INTERESTS.map((interest) => (
@@ -109,20 +209,36 @@ export function InquiryForm({
             ))}
           </select>
         </Field>
-        <Field id={`${idPrefix}-timing`} label="Timing">
-          <select id={`${idPrefix}-timing`} name="timing" defaultValue="" className={inputClass}>
+        <Field id={`${idPrefix}-timing`} label="Timing" error={fieldErrors.timing}>
+          <select
+            id={`${idPrefix}-timing`}
+            name="timing"
+            defaultValue=""
+            aria-invalid={fieldErrors.timing ? true : undefined}
+            aria-describedby={fieldErrors.timing ? `${idPrefix}-timing-error` : undefined}
+            className={inputClass}
+          >
             <option value="">Select if you know</option>
             {TIMING_OPTIONS.map((timing) => (
               <option key={timing}>{timing}</option>
             ))}
           </select>
         </Field>
-        <Field id={`${idPrefix}-message`} label="What you need" required>
+        <Field
+          id={`${idPrefix}-message`}
+          label="What you need"
+          required
+          error={fieldErrors.message}
+        >
           <textarea
             id={`${idPrefix}-message`}
             name="message"
             required
             rows={5}
+            aria-invalid={fieldErrors.message ? true : undefined}
+            aria-describedby={
+              fieldErrors.message ? `${idPrefix}-message-error` : undefined
+            }
             className={`${inputClass} resize-y`}
             placeholder="Use, rough amount of space, and whether you need the building, the yard, or both."
           />
@@ -132,6 +248,7 @@ export function InquiryForm({
           type="submit"
           disabled={pending}
           aria-busy={pending}
+          aria-disabled={pending}
           className="inline-flex min-h-12 items-center justify-center bg-blue px-5 text-sm font-semibold text-white hover:bg-navy disabled:opacity-70"
         >
           Email this inquiry
@@ -159,9 +276,16 @@ export function InquiryForm({
             )}
           </p>
         ) : null}
-        {state.status === "invalid" ? (
+        {state.status === "invalid" && Object.keys(state.fieldErrors).length === 0 ? (
           <p role="alert" className="text-sm leading-6 text-ink">
             {state.message}
+          </p>
+        ) : null}
+        {Object.keys(fieldErrors).length > 0 ? (
+          <p role="alert" className="sr-only">
+            {state.status === "invalid" && state.message
+              ? state.message
+              : fieldErrors[fieldOrder.find((field) => fieldErrors[field]) ?? "name"]}
           </p>
         ) : null}
       </div>
@@ -186,11 +310,13 @@ function Field({
   id,
   label,
   required = false,
+  error,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
+  error?: string;
   children: ReactNode;
 }) {
   return (
@@ -208,6 +334,16 @@ function Field({
         ) : null}
       </label>
       {children}
+      {error ? (
+        <p id={`${id}-error`} className="mt-2 text-sm leading-6 text-ink">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
+}
+
+function fieldValue(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
 }

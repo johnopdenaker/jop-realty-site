@@ -35,11 +35,33 @@ async function main() {
   const parsed = validateInquiry(validInput);
   assert.equal(parsed.ok, true);
 
-  assert.equal(validateInquiry({ ...validInput, email: "not-an-email" }).ok, false);
-  assert.equal(validateInquiry({ ...validInput, phone: "call me later" }).ok, false);
+  const invalidEmail = validateInquiry({ ...validInput, email: "not-an-email" });
+  assert.equal(invalidEmail.ok, false);
+  if (!invalidEmail.ok) {
+    assert.equal(invalidEmail.fieldErrors.email, "Enter a valid email address.");
+  }
+  const invalidPhone = validateInquiry({ ...validInput, phone: "call me later" });
+  assert.equal(invalidPhone.ok, false);
+  if (!invalidPhone.ok) {
+    assert.equal(
+      invalidPhone.fieldErrors.phone,
+      "Enter a phone number, or leave that field blank.",
+    );
+  }
   assert.equal(validateInquiry({ ...validInput, interest: "A penthouse" }).ok, false);
   assert.equal(validateInquiry({ ...validInput, timing: "Yesterday" }).ok, false);
-  assert.equal(validateInquiry({ ...validInput, message: "   " }).ok, false);
+  const emptyRequired = validateInquiry({
+    ...validInput,
+    name: "",
+    email: "",
+    message: "   ",
+  });
+  assert.equal(emptyRequired.ok, false);
+  if (!emptyRequired.ok) {
+    assert.equal(emptyRequired.fieldErrors.name, "Enter your name.");
+    assert.equal(emptyRequired.fieldErrors.email, "Enter a valid email address.");
+    assert.equal(emptyRequired.fieldErrors.message, "Tell us what you need.");
+  }
   const stripped = validateInquiry({ ...validInput, name: "Ada\nBcc: spam@evil.test" });
   assert.equal(stripped.ok, true);
   if (stripped.ok) assert.equal(stripped.inquiry.name, "Ada Bcc: spam@evil.test");
