@@ -1,5 +1,27 @@
 import type { NextConfig } from "next";
 
+const googleAnalyticsSources = [
+  "https://www.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://*.google-analytics.com",
+  "https://analytics.google.com",
+  "https://*.analytics.google.com",
+].join(" ");
+
+const contentSecurityPolicyReportOnly = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${googleAnalyticsSources}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${googleAnalyticsSources}`,
+  "font-src 'self'",
+  `connect-src 'self' ${googleAnalyticsSources}`,
+  "frame-src 'self' https://www.googletagmanager.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -76,6 +98,10 @@ const nextConfig: NextConfig = {
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains",
+          },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: contentSecurityPolicyReportOnly,
           },
         ],
       },

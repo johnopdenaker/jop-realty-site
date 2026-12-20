@@ -27,6 +27,7 @@ export async function submitInquiry(
       track: false,
       mailtoHref: "",
       nonce: crypto.randomUUID(),
+      fieldErrors: {},
     };
   }
 
@@ -47,6 +48,7 @@ export async function submitInquiry(
       track: false,
       mailtoHref: "",
       nonce: "",
+      fieldErrors: parsed.fieldErrors,
     };
   }
 
@@ -57,6 +59,7 @@ export async function submitInquiry(
       track: false,
       mailtoHref: "",
       nonce: "",
+      fieldErrors: {},
     };
   }
 
@@ -68,6 +71,7 @@ export async function submitInquiry(
       track: true,
       mailtoHref: "",
       nonce: crypto.randomUUID(),
+      fieldErrors: {},
     };
   }
 
@@ -77,5 +81,6 @@ export async function submitInquiry(
     track: true,
     mailtoHref: inquiryMailto(parsed.inquiry),
     nonce: crypto.randomUUID(),
+    fieldErrors: {},
   };
 }
